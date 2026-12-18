@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Splash — Make a Splash With Your Friends</title>
+<meta name="claude:search" content="A nostalgic MySpace-style social profile page called The Splash. You can edit your profile, pick a mood from a big emoji list, sign a comments wall, post bulletins, and see a Top 8 friends grid. Styled like an early 2000s social network with blue headers and orange section bars.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background-color:#e5e5e5;background-image:radial-gradient(#ccc 1px,transparent 1px);background-size:16px 16px;font-family:Verdana,Arial,Helvetica,sans-serif;font-size:11px;color:#000;line-height:1.4}
+a{color:#039;text-decoration:none;font-weight:bold;cursor:pointer}
+a:hover{color:#c00;text-decoration:underline}
+.header-wrapper{background:#039;color:#fff;border-bottom:1px solid #001f5c}
+.top-bar{max-width:860px;margin:0 auto;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-family:Arial,sans-serif;font-size:22px;font-weight:bold;letter-spacing:-.5px}
+.logo span{font-size:11px;font-weight:normal;color:#b3c6ff;margin-left:6px}
+.search-box input{padding:2px 5px;font-size:11px;border:1px solid #001f5c}
+.search-box button{padding:2px 8px;font-size:11px;background:#eee;border:1px solid #666;cursor:pointer;font-weight:bold}
+.sub-nav{background:#69c;border-bottom:1px solid #369}
+.sub-nav-inner{max-width:860px;margin:0 auto;padding:4px 12px;display:flex;gap:14px;flex-wrap:wrap}
+.sub-nav-inner a{color:#fff;font-weight:normal}
+.sub-nav-inner a:hover,.sub-nav-inner a.active{color:#039;font-weight:bold;text-decoration:none}
+.container{max-width:860px;margin:0 auto;background:#fff;border:1px solid #ccc;border-top:0;padding:14px;display:grid;grid-template-columns:310px 1fr;gap:18px}
+.profile-header h1{font-size:16px;margin-bottom:8px}
+.profile-top{display:flex;gap:12px;margin-bottom:10px}
+.avatar-box img{width:145px;height:145px;border:1px solid #69c;display:block;background:#d5e8fb}
+.quote{font-style:italic;margin-bottom:8px;display:block}
+.online-badge{display:inline-block;margin-top:8px;padding:2px 6px;border:1px solid #390;background:#eaffea;color:#060;font-weight:bold;font-size:10px;animation:blink 1.2s infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.35}}
+.mood-bar{margin:8px 0 12px;padding:5px 8px;background:#f4f7fb;border:1px solid #b1d0f0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mood-bar select{font-size:11px;font-family:Verdana,sans-serif;padding:1px 3px;max-width:150px}
+.ms-box{border:1px solid #69c;margin-bottom:14px}
+.ms-box-header{background:#69c;color:#fff;font-weight:bold;padding:4px 8px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;font-size:10px}
+.contact-grid button{background:none;border:0;color:#039;font-weight:bold;font-size:10px;text-align:left;cursor:pointer;font-family:Verdana,sans-serif}
+.contact-grid button:hover{color:#c00;text-decoration:underline}
+.url-box{border:1px solid #69c;padding:6px 8px;margin-bottom:14px;font-size:10px;word-break:break-all}
+.music-player{background:#222;color:#fff;border:2px solid #69c;padding:8px;margin-bottom:14px}
+.music-top{display:flex;align-items:center;gap:8px}
+.play-btn{width:28px;height:28px;background:#69c;border:1px solid #fff;color:#fff;font-weight:bold;cursor:pointer;flex-shrink:0}
+.song-info{overflow:hidden;flex:1}
+.song-title{font-weight:bold;color:#fc9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-artist{font-size:10px;color:#ccc}
+.eq-bars{font-family:monospace;color:#6f6;margin-top:4px}
+.interests-table{width:100%;border-collapse:collapse}
+.interests-table td{padding:5px 6px;border:2px solid #fff;vertical-align:top}
+.interest-label{background:#b1d0f0;color:#369;font-weight:bold;width:95px}
+.interest-val{background:#d5e8fb}
+.extended-network{border:2px solid #000;padding:12px;text-align:center;font-size:14px;font-weight:bold;margin-bottom:14px}
+.orange-box{margin-bottom:16px}
+.orange-header{background:#fc9;color:#c60;font-weight:bold;padding:4px 8px;margin-bottom:8px}
+.blurb-section h4{color:#c60;margin-bottom:4px}
+.blurb-section p{margin-bottom:10px}
+.friend-count{font-weight:bold;margin-bottom:8px}
+.friend-count .n{color:#c00}
+.top8-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.friend-card img{width:85px;height:85px;border:1px solid #039;margin-top:4px;background:#d1d4f9;max-width:100%}
+.comment-composer{background:#f9f9f9;border:1px solid #ccc;padding:8px;margin-bottom:10px}
+.comment-composer input,.comment-composer textarea{width:100%;font-family:Verdana,sans-serif;font-size:11px;padding:4px;border:1px solid #999;margin-bottom:6px}
+.btn-classic{background:#fc9;border:1px solid #c60;color:#000;font-weight:bold;font-size:11px;padding:3px 10px;cursor:pointer;font-family:Verdana,sans-serif}
+.btn-classic:hover{background:#fb7}
+.comments-table{width:100%;border-collapse:collapse}
+.comments-table td{border:2px solid #fff;padding:8px;vertical-align:top}
+.comment-author{background:#f93;width:120px;text-align:center}
+.comment-author img{width:70px;height:70px;border:1px solid #039;margin-top:5px;background:#ffdfbf}
+.comment-body{background:#f9d6b4}
+.comment-date{font-weight:bold;font-size:10px;margin-bottom:6px;display:flex;justify-content:space-between}
+.delete-link{color:#c00;cursor:pointer;font-weight:normal}
+.hidden{display:none}
+.bulletin-item{border-bottom:1px solid #ccc;padding:8px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#039;color:#fff;border:2px solid #fc9;padding:6px 14px;font-weight:bold;z-index:10;display:none;max-width:90%;text-align:center}
+@media(max-width:720px){.container{grid-template-columns:1fr}.top8-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="header-wrapper"><div class="top-bar">
+  <div class="logo">thesplash.com <span>make a splash with your friends</span></div>
+  <div class="search-box"><input type="text" id="searchInput" placeholder="Search friends or posts..." onkeyup="filterComments()"> <button onclick="filterComments()">Search</button></div>
+</div></div>
+<div class="sub-nav"><div class="sub-nav-inner" id="subNav">
+  <a class="active" data-view="profile">Home / Profile</a>
+  <a data-view="bulletins">Bulletins (<span id="bulletinBadge">3</span>)</a>
+  <a id="editLink">Edit Profile</a>
+  <a id="resetLink">Reset Demo</a>
+</div></div>
+
+<div class="container">
+  <div class="left-col">
+    <div class="profile-header">
+      <h1 id="displayName">SplashAdmin</h1>
+      <div class="profile-top">
+        <div class="avatar-box"><img id="displayAvatar" alt="Profile Pic"></div>
+        <div class="profile-meta">
+          <span class="quote" id="displayQuote"></span>
+          <div>Member, 21 years old</div>
+          <div id="displayLocation"></div><br>
+          <div>Last Login:<br><span id="lastLoginDate"></span></div>
+          <div class="online-badge">● ONLINE NOW!</div>
+        </div>
+      </div>
+      <div style="margin-bottom:8px">View My: <a href="#commentsSection">Comments</a> | <a data-view="bulletins">Bulletins</a></div>
+    </div>
+
+    <div class="mood-bar">
+      <span><strong>Mood:</strong> <span id="currentMoodDisplay"></span></span>
+      <select id="moodSelect"></select>
+    </div>
+
+    <div class="ms-box">
+      <div class="ms-box-header" id="contactHeader"></div>
+      <div class="contact-grid">
+        <button onclick="focusCommentBox()">✉️ Send Message</button>
+        <button onclick="toast('Added to your Top 8 on The Splash!')">➕ Add to Friends</button>
+        <button onclick="toast('Added to Favorites!')">⭐ Add to Favorites</button>
+        <button onclick="focusCommentBox()">💬 Leave Comment</button>
+      </div>
+    </div>
+
+    <div class="url-box"><strong>The Splash URL:</strong><br><span id="profileUrl"></span></div>
+
+    <div class="music-player">
+      <div class="music-top">
+        <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+        <div class="song-info"><div class="song-title" id="songTitle"></div><div class="song-artist">Profile Song • Click play to vibe</div></div>
+      </div>
+      <div class="eq-bars" id="eqDisplay">[ ■ □ □ ■ □ ■ □ □ ] PAUSED</div>
+    </div>
+
+    <div class="ms-box">
+      <div class="ms-box-header" id="interestsHeader"></div>
+      <table class="interests-table">
+        <tr><td class="interest-label">General</td><td class="interest-val">HTML/CSS layouts, burning CDs, late night AIM chats, custom cursors, arcade games.</td></tr>
+        <tr><td class="interest-label">Music</td><td class="interest-val">Pop-punk, early 2000s R&amp;B, synthwave, indie rock, acoustic covers.</td></tr>
+        <tr><td class="interest-label">Movies</td><td class="interest-val">Mean Girls, The Matrix, Napoleon Dynamite, Spider-Man 2.</td></tr>
+        <tr><td class="interest-label">Heroes</td><td class="interest-val">Everyone who stayed in my Top 8 without complaining.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="right-col">
+    <div id="profileView">
+      <div class="extended-network" id="networkBanner"></div>
+      <div class="orange-box">
+        <div class="orange-header" id="blurbsHeader"></div>
+        <div class="blurb-section">
+          <h4>About me:</h4><p id="aboutMeText"></p>
+          <h4>Who I’d like to meet:</h4><p>Anyone who remembers editing their Top 8 friends at 2 AM and writing cryptic away messages.</p>
+        </div>
+      </div>
+      <div class="orange-box">
+        <div class="orange-header" id="friendsHeader"></div>
+        <div class="friend-count"><span id="friendCountName"></span> has <span class="n">148</span> friends. (Showing Top 8)</div>
+        <div class="top8-grid" id="top8Grid"></div>
+      </div>
+      <div class="orange-box" id="commentsSection">
+        <div class="orange-header" id="commentsHeader"></div>
+        <div style="margin-bottom:8px">Displaying <strong id="commentCount">3</strong> comments</div>
+        <div class="comment-composer">
+          <input type="text" id="commentAuthorInput" placeholder="Your Name (e.g., SkaterGirl99)">
+          <textarea id="commentTextInput" rows="3" placeholder="Leave a comment on the wall... pc4pc!"></textarea>
+          <button class="btn-classic" onclick="addComment()">Post Comment</button>
+        </div>
+        <table class="comments-table" id="commentsTable"></table>
+      </div>
+    </div>
+
+    <div id="bulletinsView" class="hidden">
+      <div class="orange-box">
+        <div class="orange-header">The Splash Bulletins — Post a Bulletin</div>
+        <div class="comment-composer">
+          <input type="text" id="bulletinSubject" placeholder="Subject (e.g., REPOST IF YOU MISS 2006!!)">
+          <textarea id="bulletinBody" rows="3" placeholder="Write a bulletin to all your friends..."></textarea>
+          <button class="btn-classic" onclick="addBulletin()">Post Bulletin</button>
+        </div>
+        <div id="bulletinsList"></div>
+      </div>
+    </div>
+
+    <div id="editProfileBox" class="hidden">
+      <div class="orange-box">
+        <div class="orange-header">Edit Your Profile on The Splash</div>
+        <div class="comment-composer">
+          <label><strong>Display Name:</strong></label><input type="text" id="editName">
+          <label><strong>Tagline / Quote:</strong></label><input type="text" id="editQuote">
+          <label><strong>Location:</strong></label><input type="text" id="editLocation">
+          <label><strong>Profile Song Title:</strong></label><input type="text" id="editSong">
+          <label><strong>About Me:</strong></label><textarea id="editAbout" rows="3"></textarea>
+          <button class="btn-classic" onclick="saveProfileEdits()">Save Changes</button>
+          <button class="btn-classic" type="button" onclick="closeEditModal()" style="background:#eee;border-color:#999">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const MOODS = ["nostalgic 😎","happy 😊","excited 😄","ecstatic 🤩","silly 🤪","loved 🥰","cool 😏","chill 😌","hyper ⚡","dramatic 🙄","annoyed 😒","angry 😡","sad 😢","heartbroken 💔","lonely 🥺","anxious 😬","stressed 😵","bored 😐","sleepy 😴","hungry 🍕","sick 🤒","creative 🎨","gaming 🎮","partying 🎉","busy 💼","listening to music 🎧"];
+
+const defaultState = {
+  name:"SplashAdmin", quote:'":-)"', location:"Cyber City, ONLINE", mood:"nostalgic 😎",
+  song:"Sk8er Boi (2002 Radio Mix)",
+  about:"Welcome to my page on The Splash!! Thanks for stopping by. Don’t forget to sign my wall below before you leave! Currently tweaking my HTML layout and picking out a new profile song.",
+  top8:["CyberPunk_07","xX_Starlight_Xx","SceneQueen","DJ_Breeze","PixelHeart","RetroGamer","VelvetSky","NeonTiger"],
+  comments:[
+    {id:1,author:"xX_Starlight_Xx",date:"Dec 17, 2026 8:42 PM",text:"OMG thanks for the add!! Love your profile song! pc4pc?? <3"},
+    {id:2,author:"RetroGamer",date:"Dec 17, 2026 6:15 PM",text:"Yo glad I made the Top 8!! Hit me up on AIM later."},
+    {id:3,author:"SceneQueen",date:"Dec 16, 2026 11:09 PM",text:"Sick layout!! Did you code the HTML yourself?"}
+  ],
+  bulletins:[
+    {author:"xX_Starlight_Xx",subject:"REPOST THIS SURVEY OR BAD LUCK FOR 7 YEARS!!",date:"Today at 7:30 PM",body:"1. Favorite soda? Sprite\n2. Last song you listened to? Blink-182\n3. Are you in someone's Top 8? YES!"},
+    {author:"DJ_Breeze",subject:"New mix uploaded to my page!!",date:"Today at 4:15 PM",body:"Just put a brand new track on my profile player, go check it out and leave a comment!"},
+    {author:"SplashAdmin",subject:"Welcome to The Splash!",date:"Yesterday",body:"Click 'Edit Profile' in the blue bar above to customize your name, song, mood, and About Me!"}
+  ]
+};
+
+const clone = o => JSON.parse(JSON.stringify(o));
+let appState = clone(defaultState);
+try {
+  const saved = JSON.parse(localStorage.getItem("theSplashState"));
+  if (saved && typeof saved === "object") appState = Object.assign(clone(defaultState), saved);
+} catch (e) {}
+let isPlaying = false, eqInterval = null, resetArmed = false, toastTimer = null;
+
+function saveState(){ try { localStorage.setItem("theSplashState", JSON.stringify(appState)); } catch (e) {} }
+const $ = id => document.getElementById(id);
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = "none", 2200);
+}
+
+// Inline SVG avatar (no remote images needed)
+function avatar(seed){
+  let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) % 360;
+  const letter = (String(seed).replace(/[^a-z0-9]/gi, "")[0] || "?").toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="hsl(${h},70%,82%)"/><circle cx="50" cy="38" r="20" fill="hsl(${h},55%,55%)"/><ellipse cx="50" cy="92" rx="34" ry="26" fill="hsl(${h},55%,55%)"/><text x="50" y="46" font-family="Verdana,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#fff">${letter}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function renderApp(){
+  const n = appState.name;
+  $("displayName").textContent = n;
+  $("displayAvatar").src = avatar(n);
+  $("displayQuote").textContent = appState.quote;
+  $("displayLocation").innerHTML = escapeHtml(appState.location) + "<br>The Splash Network";
+  $("currentMoodDisplay").textContent = appState.mood;
+  $("moodSelect").value = appState.mood;
+  $("songTitle").textContent = appState.song;
+  $("aboutMeText").textContent = appState.about;
+  $("contactHeader").textContent = "Contacting " + n;
+  $("interestsHeader").textContent = n + "’s Interests";
+  $("networkBanner").textContent = n + " is in your extended network";
+  $("blurbsHeader").textContent = n + "’s Blurbs";
+  $("friendsHeader").textContent = n + "’s Friend Space";
+  $("friendCountName").textContent = n;
+  $("commentsHeader").textContent = n + "’s Friends Comments";
+  $("profileUrl").textContent = "http://thesplash.com/" + n.toLowerCase().replace(/\s+/g, "");
+  $("lastLoginDate").textContent = new Date().toLocaleDateString("en-US", {month:"2-digit", day:"2-digit", year:"numeric"});
+  $("top8Grid").innerHTML = appState.top8.map((f, i) => `
+    <div class="friend-card"><a data-friend="${i}">${escapeHtml(f)}</a><br><img src="${avatar(f)}" alt="${escapeHtml(f)}"></div>`).join("");
+  renderComments(); renderBulletins();
+}
+
+function renderComments(filter = ""){
+  const list = appState.comments.filter(c => c.author.toLowerCase().includes(filter) || c.text.toLowerCase().includes(filter));
+  $("commentCount").textContent = list.length;
+  $("commentsTable").innerHTML = list.map(c => `
+    <tr>
+      <td class="comment-author"><a>${escapeHtml(c.author)}</a><br><img src="${avatar(c.author)}" alt="${escapeHtml(c.author)}"></td>
+      <td class="comment-body">
+        <div class="comment-date"><span>${escapeHtml(c.date)}</span><span class="delete-link" data-del="${c.id}">[delete]</span></div>
+        <div>${escapeHtml(c.text).replace(/\n/g, "<br>")}</div>
+      </td>
+    </tr>`).join("");
+}
+
+function addComment(){
+  const text = $("commentTextInput").value.trim();
+  if (!text) return;
+  const author = $("commentAuthorInput").value.trim() || "AnonymousFriend";
+  const now = new Date().toLocaleString("en-US", {month:"short", day:"numeric", year:"numeric", hour:"2-digit", minute:"2-digit"});
+  appState.comments.unshift({id: Date.now(), author, date: now, text});
+  $("commentTextInput").value = "";
+  saveState(); renderComments();
+}
+function filterComments(){ renderComments($("searchInput").value.toLowerCase()); }
+
+function updateMood(){
+  appState.mood = $("moodSelect").value;
+  $("currentMoodDisplay").textContent = appState.mood;
+  saveState();
+}
+
+function toggleMusic(){
+  isPlaying = !isPlaying;
+  const btn = $("playBtn"), eq = $("eqDisplay");
+  clearInterval(eqInterval);
+  if (isPlaying){
+    btn.textContent = "❚❚";
+    const frames = ["[ ■ □ ■ ■ □ ■ □ ■ ] PLAYING","[ □ ■ ■ □ ■ ■ ■ □ ] PLAYING","[ ■ ■ □ ■ ■ □ ■ ■ ] PLAYING"];
+    let i = 0;
+    eq.textContent = frames[0];
+    eqInterval = setInterval(() => { eq.textContent = frames[++i % frames.length]; }, 300);
+  } else {
+    btn.textContent = "▶";
+    eq.textContent = "[ ■ □ □ ■ □ ■ □ □ ] PAUSED";
+  }
+}
+
+function renderBulletins(){
+  $("bulletinBadge").textContent = appState.bulletins.length;
+  $("bulletinsList").innerHTML = appState.bulletins.map(b => `
+    <div class="bulletin-item">
+      <div><strong>From:</strong> <a>${escapeHtml(b.author)}</a> • <span style="color:#666">${escapeHtml(b.date)}</span></div>
+      <div style="color:#c00;font-weight:bold;margin:3px 0">${escapeHtml(b.subject)}</div>
+      <div>${escapeHtml(b.body).replace(/\n/g, "<br>")}</div>
+    </div>`).join("");
+}
+function addBulletin(){
+  const subject = $("bulletinSubject").value.trim(), body = $("bulletinBody").value.trim();
+  if (!subject || !body) return;
+  appState.bulletins.unshift({author: appState.name, subject, date: "Just now", body});
+  $("bulletinSubject").value = ""; $("bulletinBody").value = "";
+  saveState(); renderBulletins();
+}
+
+function switchView(view){
+  document.querySelectorAll("#subNav a[data-view]").forEach(a => a.classList.toggle("active", a.dataset.view === view));
+  $("editProfileBox").classList.add("hidden");
+  $("profileView").classList.toggle("hidden", view !== "profile");
+  $("bulletinsView").classList.toggle("hidden", view !== "bulletins");
+}
+
+function openEditModal(){
+  $("editName").value = appState.name; $("editQuote").value = appState.quote;
+  $("editLocation").value = appState.location; $("editSong").value = appState.song;
+  $("editAbout").value = appState.about;
+  $("profileView").classList.add("hidden"); $("bulletinsView").classList.add("hidden");
+  $("editProfileBox").classList.remove("hidden");
+}
+function closeEditModal(){ switchView("profile"); }
+function saveProfileEdits(){
+  appState.name = $("editName").value.trim() || "SplashAdmin";
+  appState.quote = $("editQuote").value.trim() || '":-)"';
+  appState.location = $("editLocation").value.trim() || "Cyber City";
+  appState.song = $("editSong").value.trim() || "Untitled Track";
+  appState.about = $("editAbout").value.trim();
+  saveState(); renderApp(); closeEditModal();
+}
+function focusCommentBox(){ switchView("profile"); $("commentTextInput").focus(); }
+
+// In-page two-step confirm (native confirm() doesn't work in published pages)
+function resetDemo(){
+  const link = $("resetLink");
+  if (!resetArmed){
+    resetArmed = true; link.textContent = "Click again to confirm reset";
+    setTimeout(() => { resetArmed = false; link.textContent = "Reset Demo"; }, 3000);
+    return;
+  }
+  resetArmed = false; link.textContent = "Reset Demo";
+  try { localStorage.removeItem("theSplashState"); } catch (e) {}
+  appState = clone(defaultState);
+  $("searchInput").value = "";
+  renderApp(); switchView("profile"); toast("Profile reset to demo defaults!");
+}
+
+// Events
+$("moodSelect").innerHTML = MOODS.map(m => `<option value="${m}">${m}</option>`).join("");
+if (!MOODS.includes(appState.mood)) $("moodSelect").add(new Option(appState.mood, appState.mood));
+$("moodSelect").addEventListener("change", updateMood);
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-view]"); if (v) { switchView(v.dataset.view); return; }
+  const f = e.target.closest("[data-friend]");
+  if (f) { toast("Viewing " + appState.top8[+f.dataset.friend] + "’s profile on The Splash!"); return; }
+  const d = e.target.closest("[data-del]");
+  if (d) { appState.comments = appState.comments.filter(c => c.id !== +d.dataset.del); saveState(); filterComments(); }
+});
+$("editLink").addEventListener("click", openEditModal);
+$("resetLink").addEventListener("click", resetDemo);
+
+renderApp();
+</script>
+</body>
+</html>
